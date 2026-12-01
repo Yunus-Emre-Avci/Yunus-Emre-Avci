@@ -1,0 +1,153 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import type { Locale } from '../data/profile';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  skillsList: string[];
+}
+
+const { lang, title, description, skillsList } = Astro.props;
+const siteUrl = 'https://yunusemreavci.netlify.app';
+const canonicalUrl = lang === 'tr' ? `${siteUrl}/` : `${siteUrl}/en/`;
+const ogImage = lang === 'tr' ? `${siteUrl}/og/og-tr.png` : `${siteUrl}/og/og-en.png`;
+const ogLocale = lang === 'tr' ? 'tr_TR' : 'en_US';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Yunus Emre Avcı',
+  jobTitle: lang === 'tr' ? 'İşletme Öğrencisi · Junior Full-Stack Geliştirici' : 'Business Administration Student · Junior Full-Stack Developer',
+  inLanguage: lang === 'tr' ? 'tr-TR' : 'en-US',
+  email: 'emreyunusavcii@gmail.com',
+  url: canonicalUrl,
+  alumniOf: [
+    {
+      '@type': 'CollegeOrUniversity',
+      name: 'Fatih Sultan Mehmet Vakıf Üniversitesi'
+    },
+    {
+      '@type': 'CollegeOrUniversity',
+      name: 'Ataşehir Adıgüzel Meslek Yüksekokulu'
+    }
+  ],
+  knowsAbout: skillsList,
+  sameAs: [
+    'https://github.com/Yunus-Emre-Avci',
+    'https://www.linkedin.com/in/yunus-emre-avc%C4%B1/'
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang={lang} data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <!-- Hreflang -->
+  <link rel="alternate" hreflang="tr" href={`${siteUrl}/`} />
+  <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
+  <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:locale" content={ogLocale} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Tema FOUC Ön-Betiği & JS Sınıfı -->
+  <script is:inline>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') {
+          root.setAttribute('data-theme', saved);
+          return;
+        }
+      } catch (e) {}
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        root.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- JSON-LD Person -->
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+<body>
+  <slot />
+
+  <script is:inline>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      if (btn) {
+        var lightLabel = btn.getAttribute('data-light') || 'Light';
+        var darkLabel = btn.getAttribute('data-dark') || 'Dark';
+        function syncLabel(theme) {
+          btn.textContent = theme === 'dark' ? lightLabel : darkLabel;
+        }
+        syncLabel(root.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          syncLabel(next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+      }
+
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu) {
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.removeAttribute('open');
+          });
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

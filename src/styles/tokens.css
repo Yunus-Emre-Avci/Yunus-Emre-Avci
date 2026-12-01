@@ -1,0 +1,42 @@
+:root {
+  /* Açık Tema (Varsayılan) */
+  --bg: #F7F6F2;
+  --surface: #EFEDE7;
+  --surface-hover: #E7E4DC;
+  --text: #161615;
+  --text-muted: #575652;
+  --border: #DCD8CE;
+  --accent: #B83B14;
+  --accent-contrast: #FFFFFF;
+
+  /* Tipografi */
+  --font-display: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
+
+  /* Boşluk Ölçeği (4/8px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  --radius: 2px;
+  --max-width: 1120px;
+  --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #121211;
+  --surface: #1B1B19;
+  --surface-hover: #242421;
+  --text: #F2F0EA;
+  --text-muted: #A3A098;
+  --border: #2C2B28;
+  --accent: #E86A3E;
+  --accent-contrast: #121211;
+}
