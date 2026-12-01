@@ -1,0 +1,43 @@
+---
+import type { ProfileLocale } from '../data/profile';
+
+interface Props {
+  sections: ProfileLocale['ui']['sections'];
+  cvHref: string;
+  email: string;
+  githubUrl: string;
+  linkedinUrl: string;
+}
+
+const { sections, cvHref, email, githubUrl, linkedinUrl } = Astro.props;
+---
+
+<section id="iletisim" class="section border-top" aria-labelledby="contact-heading">
+  <div class="container contact-layout reveal">
+    <div class="contact-main">
+      <div class="section-header section-header--compact">
+        <span class="section-index">06</span>
+        <div>
+          <h2 id="contact-heading">{sections.contactTitle}</h2>
+        </div>
+      </div>
+      <p class="contact-lead">{sections.contactLead}</p>
+      <a href={`mailto:${email}`} class="btn btn-primary">{email}</a>
+    </div>
+
+    <ul class="contact-links">
+      <li>
+        <span>GitHub</span>
+        <a href={githubUrl} target="_blank" rel="noopener noreferrer">github.com/Yunus-Emre-Avci ↗</a>
+      </li>
+      <li>
+        <span>LinkedIn</span>
+        <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">linkedin.com/in/yunus-emre-avcı ↗</a>
+      </li>
+      <li>
+        <span>{sections.contactCvLabel}</span>
+        <a href={cvHref} download>{sections.contactCvText}</a>
+      </li>
+    </ul>
+  </div>
+</section>

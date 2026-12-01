@@ -1,0 +1,15 @@
+---
+interface Props {
+  footerNote: string;
+}
+
+const { footerNote } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer border-top">
+  <div class="container footer-inner">
+    <p>© {year} Yunus Emre Avcı</p>
+    <p>{footerNote}</p>
+  </div>
+</footer>

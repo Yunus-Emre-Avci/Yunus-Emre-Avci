@@ -1,0 +1,63 @@
+---
+import type { ExperienceItem, EducationItem, ProfileLocale } from '../data/profile';
+
+interface Props {
+  sections: ProfileLocale['ui']['sections'];
+  experience: ExperienceItem[];
+  education: EducationItem[];
+  certification: string;
+}
+
+const { sections, experience, education, certification } = Astro.props;
+---
+
+<section id="deneyim" class="section border-top" aria-labelledby="experience-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-index">02</span>
+      <div>
+        <h2 id="experience-heading">{sections.experienceTitle}</h2>
+        <p class="section-sub">{sections.experienceSub}</p>
+      </div>
+    </div>
+
+    <div class="exp-section-grid reveal">
+      <div>
+        <h3 class="exp-subheading">{sections.expSubheading}</h3>
+        <ul class="exp-list">
+          {experience.map((item) => (
+            <li class="exp-item">
+              <div class="exp-top">
+                <span class="exp-role">{item.role} — {item.company}</span>
+                <span class="exp-date">{item.date}</span>
+              </div>
+              <ul class="exp-bullets">
+                {item.bullets.map((b) => <li set:html={b} />)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="exp-subheading">{sections.eduSubheading}</h3>
+        <ul class="exp-list">
+          {education.map((ed) => (
+            <li class="exp-item">
+              <div class="exp-top">
+                <span class="exp-role">{ed.degree} — {ed.school}</span>
+                <span class="exp-date">{ed.date}</span>
+              </div>
+              {ed.detail && <p class="exp-desc">{ed.detail}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="exp-subheading">{sections.certSubheading}</h3>
+        <p class="exp-desc">{certification}</p>
+      </div>
+    </div>
+  </div>
+</section>

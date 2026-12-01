@@ -1,0 +1,57 @@
+---
+import type { ProfileLocale } from '../data/profile';
+
+interface Props {
+  ui: ProfileLocale['ui'];
+}
+
+const { ui } = Astro.props;
+---
+
+<a href="#main-content" class="skip-link">{ui.skipLink}</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#main-content" class="brand" aria-label={ui.brandAria}>
+      <span class="brand-mark">YEA</span>
+      <span class="brand-meta">{ui.headerMeta}</span>
+    </a>
+
+    <nav class="site-nav" aria-label={ui.navAria}>
+      <a href="#projeler">{ui.nav.projects}</a>
+      <a href="#deneyim">{ui.nav.experience}</a>
+      <a href="#yetenekler">{ui.nav.skills}</a>
+      <a href="#yaklasim">{ui.nav.approach}</a>
+      <a href="#hakkimda">{ui.nav.about}</a>
+      <a href="#iletisim">{ui.nav.contact}</a>
+    </nav>
+
+    <div class="header-controls">
+      <a href={ui.langToggleHref} class="control-btn" aria-label={ui.langToggleAria}>
+        {ui.langToggleLabel}
+      </a>
+      <button
+        id="theme-toggle"
+        class="control-btn"
+        type="button"
+        aria-label={ui.themeToggleAria}
+        data-dark={ui.themeDark}
+        data-light={ui.themeLight}
+      >
+        {ui.themeDark}
+      </button>
+
+      <details id="mobile-menu" class="mobile-menu">
+        <summary class="control-btn">{ui.menuLabel}</summary>
+        <nav class="mobile-nav-panel" aria-label={ui.navAria}>
+          <a href="#projeler">{ui.nav.projects}</a>
+          <a href="#deneyim">{ui.nav.experience}</a>
+          <a href="#yetenekler">{ui.nav.skills}</a>
+          <a href="#yaklasim">{ui.nav.approach}</a>
+          <a href="#hakkimda">{ui.nav.about}</a>
+          <a href="#iletisim">{ui.nav.contact}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

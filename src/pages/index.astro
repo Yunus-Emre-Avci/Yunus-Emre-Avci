@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Approach from '../components/Approach.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { PROFILE } from '../data/profile';
+
+const data = PROFILE.tr;
+const allSkills = data.skills.flatMap((g) => g.items);
+---
+
+<Base lang="tr" title={data.meta.title} description={data.meta.description} skillsList={allSkills}>
+  <Header ui={data.ui} />
+
+  <main id="main-content">
+    <Hero hero={data.ui.hero} email={data.email} githubUrl={data.githubUrl} linkedinUrl={data.linkedinUrl} />
+
+    <section id="projeler" class="section border-top" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">01</span>
+          <div>
+            <h2 id="projects-heading">{data.ui.sections.projectsTitle}</h2>
+            <p class="section-sub">{data.ui.sections.projectsSub}</p>
+          </div>
+        </div>
+        <div class="projects-list">
+          {data.projects.map((project) => (
+            <ProjectCard project={project} labels={data.ui.labels} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Experience
+      sections={data.ui.sections}
+      experience={data.experience}
+      education={data.education}
+      certification={data.certification}
+    />
+
+    <Skills sections={data.ui.sections} skills={data.skills} />
+
+    <Approach sections={data.ui.sections} approach={data.approach} />
+
+    <About sections={data.ui.sections} about={data.about} />
+
+    <Contact
+      sections={data.ui.sections}
+      cvHref={data.ui.hero.cvHref}
+      email={data.email}
+      githubUrl={data.githubUrl}
+      linkedinUrl={data.linkedinUrl}
+    />
+  </main>
+
+  <Footer footerNote={data.ui.footerNote} />
+</Base>

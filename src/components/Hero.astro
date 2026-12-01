@@ -1,0 +1,55 @@
+---
+import type { ProfileLocale } from '../data/profile';
+
+interface Props {
+  hero: ProfileLocale['ui']['hero'];
+  email: string;
+  githubUrl: string;
+  linkedinUrl: string;
+}
+
+const { hero, email, githubUrl, linkedinUrl } = Astro.props;
+---
+
+<section class="hero section" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-main reveal">
+      <div class="hero-top-meta">
+        <p class="eyebrow">{hero.eyebrow}</p>
+        <span class="status-badge">{hero.statusBadge}</span>
+      </div>
+      <h1 id="hero-title" class="hero-title">{hero.title}</h1>
+      <p class="hero-lead">{hero.lead}</p>
+      <div class="hero-actions">
+        <a href="#projeler" class="btn btn-primary">{hero.ctaProjects}</a>
+        <a href={hero.cvHref} download class="btn btn-secondary">{hero.ctaCv}</a>
+        <a href={`mailto:${email}`} class="btn-link">{hero.ctaContact}</a>
+      </div>
+    </div>
+
+    <aside class="hero-aside reveal" aria-label={hero.metaLinksLabel}>
+      <dl class="meta-list">
+        <div class="meta-item">
+          <dt>{hero.metaEduLabel}</dt>
+          <dd>{hero.metaEduVal}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>{hero.metaExpLabel}</dt>
+          <dd>{hero.metaExpVal}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>{hero.metaLocLabel}</dt>
+          <dd>{hero.metaLocVal}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>{hero.metaLinksLabel}</dt>
+          <dd class="inline-links">
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={`mailto:${email}`}>{hero.emailText}</a>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>

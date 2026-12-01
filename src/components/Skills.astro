@@ -1,0 +1,33 @@
+---
+import type { SkillGroup, ProfileLocale } from '../data/profile';
+
+interface Props {
+  sections: ProfileLocale['ui']['sections'];
+  skills: SkillGroup[];
+}
+
+const { sections, skills } = Astro.props;
+---
+
+<section id="yetenekler" class="section border-top" aria-labelledby="skills-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-index">03</span>
+      <div>
+        <h2 id="skills-heading">{sections.skillsTitle}</h2>
+        <p class="section-sub">{sections.skillsSub}</p>
+      </div>
+    </div>
+
+    <div class="skills-grid reveal">
+      {skills.map((group) => (
+        <div class="skill-group">
+          <h3>{group.group}</h3>
+          <ul class="skill-items">
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

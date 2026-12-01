@@ -1,0 +1,31 @@
+---
+import type { ApproachItem, ProfileLocale } from '../data/profile';
+
+interface Props {
+  sections: ProfileLocale['ui']['sections'];
+  approach: ApproachItem[];
+}
+
+const { sections, approach } = Astro.props;
+---
+
+<section id="yaklasim" class="section border-top" aria-labelledby="approach-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-index">04</span>
+      <div>
+        <h2 id="approach-heading">{sections.approachTitle}</h2>
+        <p class="section-sub">{sections.approachSub}</p>
+      </div>
+    </div>
+
+    <ul class="editorial-list reveal">
+      {approach.map((item) => (
+        <li class="editorial-item">
+          <h3 class="editorial-item-title">{item.title}</h3>
+          <p class="editorial-item-desc">{item.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

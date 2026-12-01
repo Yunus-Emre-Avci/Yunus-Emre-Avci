@@ -1,0 +1,25 @@
+---
+import type { ProfileLocale } from '../data/profile';
+
+interface Props {
+  sections: ProfileLocale['ui']['sections'];
+  about: string[];
+}
+
+const { sections, about } = Astro.props;
+---
+
+<section id="hakkimda" class="section border-top" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section-header section-header--compact reveal">
+      <span class="section-index">05</span>
+      <div>
+        <h2 id="about-heading">{sections.aboutTitle}</h2>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      {about.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</section>

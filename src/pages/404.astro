@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { PROFILE } from '../data/profile';
+
+const data = PROFILE.tr;
+---
+
+<Base lang="tr" title="404 — Sayfa Bulunamadı | Yunus Emre Avcı" description={data.meta.description} skillsList={[]}>
+  <main id="main-content" class="section">
+    <div class="container" style="padding-top: 64px; padding-bottom: 64px;">
+      <p class="eyebrow">404</p>
+      <h1 class="hero-title" style="margin-bottom: 16px;">Sayfa bulunamadı</h1>
+      <p class="hero-lead">Aradığınız sayfa taşınmış veya kaldırılmış olabilir.</p>
+      <div class="hero-actions">
+        <a href="/" class="btn btn-primary">Ana Sayfaya Dön (TR)</a>
+        <a href="/en/" class="btn btn-secondary">Go to English Home</a>
+      </div>
+    </div>
+  </main>
+</Base>
