@@ -403,12 +403,18 @@ section {
 }
 
 .project-image {
+  aspect-ratio: 16 / 9;
   width: 100%;
   height: auto;
+  object-fit: cover;
   display: block;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background-color: var(--surface);
+  background: var(--surface);
+}
+
+.project-image--contain {
+  object-fit: contain;
 }
 
 .project-flow-box {

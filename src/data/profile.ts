@@ -11,6 +11,8 @@ export interface ProjectItem {
   role: string;
   status: string;
   image: string;
+  placeholder: string;
+  imageFit?: 'cover' | 'contain';
   imageAlt: string;
   problem: string;
   solution: string;
@@ -213,6 +215,8 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Mobil & Backend Geliştirici',
         status: 'Yalnızca kaynak kodu',
         image: '/projects/expense-tracker-1.webp',
+        placeholder: '/projects/expense-tracker.svg',
+        imageFit: 'contain',
         imageAlt: 'Offline-First Expense Tracker telefon çerçevesinde iki ekran görünümü',
         problem:
           'İnternet bağlantısının kesildiği durumlarda kişisel harcama kaydı yapılamaması ve verilerin cihazda tutarlı kalamaması.',
@@ -237,6 +241,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Fullstack Geliştirici',
         status: 'Yalnızca kaynak kodu',
         image: '/projects/nobetci-eczane.webp',
+        placeholder: '/projects/nobetci-eczane.svg',
         imageAlt: 'Nöbetçi Eczane Bulma ilçe filtreli masaüstü liste görünümü',
         problem:
           'İstanbul ilçelerindeki aktif nöbetçi eczane bilgisine karmaşadan uzak, sade bir arayüzle erişme ihtiyacı.',
@@ -262,6 +267,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Frontend Geliştirici',
         status: 'Canlı',
         image: '/projects/lexilearn.webp',
+        placeholder: '/projects/lexilearn.svg',
         imageAlt: 'LexiLearn kelime kartları ve istatistik grafiği ekranı',
         problem:
           'B1/B2 seviyesindeki İngilizce öğrenenler için ilerlemeyi ölçen ve tarayıcıda kalıcı veri tutan sade bir çalışma aracı eksikliği.',
@@ -479,6 +485,8 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Mobile & Backend Developer',
         status: 'Source code only',
         image: '/projects/expense-tracker-1.webp',
+        placeholder: '/projects/expense-tracker.svg',
+        imageFit: 'contain',
         imageAlt: 'Offline-First Expense Tracker two mobile screens in phone frame',
         problem:
           'Inability to log personal expenses reliably without internet access while keeping device data consistent.',
@@ -503,6 +511,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Fullstack Developer',
         status: 'Source code only',
         image: '/projects/nobetci-eczane.webp',
+        placeholder: '/projects/nobetci-eczane.svg',
         imageAlt: 'On-Duty Pharmacy Finder desktop list view with district filter',
         problem:
           'Need for a clutter-free interface to look up active on-duty pharmacies across Istanbul districts.',
@@ -528,6 +537,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Frontend Developer',
         status: 'Live',
         image: '/projects/lexilearn.webp',
+        placeholder: '/projects/lexilearn.svg',
         imageAlt: 'LexiLearn vocabulary cards and progress chart screen',
         problem:
           'Lack of a distraction-free study tool for B1/B2 English learners that tracks progress and persists data locally.',

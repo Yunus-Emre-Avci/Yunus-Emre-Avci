@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import type { ProjectItem, ProfileLocale } from '../data/profile';
 
 interface Props {
@@ -7,18 +9,29 @@ interface Props {
 }
 
 const { project, labels } = Astro.props;
+
+const publicFilePath = join(process.cwd(), 'public', project.image.replace(/^\//, ''));
+const hasRealImage = existsSync(publicFilePath);
+
+if (!hasRealImage) {
+  console.warn(`[ProjectCard] Missing image "${project.image}", falling back to "${project.placeholder}".`);
+}
+
+const imgSrc = hasRealImage ? project.image : project.placeholder;
+const imgAlt = hasRealImage ? project.imageAlt : project.title;
+const imgClass = project.imageFit === 'contain' ? 'project-image project-image--contain' : 'project-image';
 ---
 
 <article class="project-card reveal">
   <div class="project-visual">
     <img
-      src={project.image}
-      alt={project.imageAlt}
+      src={imgSrc}
+      alt={imgAlt}
       width="1200"
       height="675"
       loading="lazy"
       decoding="async"
-      class="project-image"
+      class={imgClass}
     />
     <div class="project-flow-box">
       <div class="project-diagram-label">{labels.diagram}</div>
