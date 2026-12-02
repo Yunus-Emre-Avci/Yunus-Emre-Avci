@@ -32,9 +32,11 @@ const { sections, experience, education, certification } = Astro.props;
                 <span class="exp-date">{item.date}</span>
               </div>
               {item.context && <p class="exp-desc" style="margin-bottom: 10px;">{item.context}</p>}
-              <ul class="exp-bullets">
-                {item.bullets.map((b) => <li set:html={b} />)}
-              </ul>
+              {item.bullets.length > 0 && (
+                <ul class="exp-bullets">
+                  {item.bullets.map((b) => <li set:html={b} />)}
+                </ul>
+              )}
             </li>
           ))}
         </ul>

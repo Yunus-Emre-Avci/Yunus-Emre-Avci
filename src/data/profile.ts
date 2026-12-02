@@ -292,12 +292,13 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Junior RPA Developer',
         company: 'Kora Analitik',
         date: 'Eyl 2023 – Eki 2024',
+        // TODO(user): Bağlam cümlesi için: (a) bu iş neden/kim için yapıldı, (b) sonuçta ne değişti, (c) en zor kısım neydi?
         context:
           'Müşteri bilgisayarlarına VPN ile uzaktan bağlanarak Power Automate ve Power Apps üzerinde süreç otomasyonu, hata giderme ve ekip içi web/API geliştirme görevleri üstlendim.',
         bullets: [
-          '<strong>6</strong> işletme için <strong>12</strong> zamanlanmış Power Automate iş akışı; ayrılan bir iş arkadaşımdan devraldığım <strong>3</strong> ek iş akışının bakımı.',
-          'Mevcut bir Power Apps uygulamasındaki hataların müşteriyle doğrudan iletişim kurularak giderilmesi ve .NET tabanlı bir sitenin vanilla JS/HTML/CSS ön yüzüne katkı.',
-          '<strong>4</strong> kişilik ekiple Python/FastAPI (SQLite) projesinin ortak geliştirilmesi ve Mayıs 2024\'te <strong>23</strong> stajyere haftalık görev atama ile eğitim verilmesi.'
+          '<strong>6</strong> işletme için <strong>12</strong> zamanlanmış Power Automate iş akışı kurdum; ayrılan bir iş arkadaşımdan <strong>3</strong> ek iş akışının bakımını devraldım.',
+          'Mevcut bir Power Apps uygulamasındaki hataları müşteriyle doğrudan konuşarak düzelttim; .NET tabanlı bir sitenin vanilla JS/HTML/CSS ön yüzüne katkı verdim.',
+          '<strong>4</strong> kişilik ekiple Python/FastAPI (SQLite) projesini birlikte geliştirdim; Mayıs 2024\'te <strong>23</strong> stajyere haftalık görevler atayıp eğitim verdim.'
         ]
       },
       {
@@ -305,33 +306,31 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         company: 'Kora Analitik',
         date: 'May 2023 (1 ay)',
         context:
-          'Bir aylık staj süresince Power Automate üzerinde gerçekçi örnek verilerle haftalık RPA ödevlerini tamamladım.',
-        bullets: [
-          'Haftalık Power Automate RPA görevlerinin tamamının eksiksiz teslimi.'
-        ]
+          'Haftalık Power Automate RPA ödevlerinin tamamını gerçekçi örnek verilerle eksiksiz tamamladım.',
+        bullets: []
       },
       {
         role: 'Junior Full Stack Developer',
         company: 'Kodar Bilişim',
         date: 'Tem 2018 – Oca 2020',
-        context:
-          'Turistik tesis, belediye kuruluşu ve mevcut web projeleri için C#, PHP, Angular ve MySQL kullanarak hem ön yüz hem arka uç geliştirme yaptım.',
+        // TODO(user): Bağlam cümlesi için: (a) bu iş neden/kim için yapıldı, (b) sonuçta ne değişti, (c) en zor kısım neydi?
         bullets: [
-          'Turistik bir tesis için C# barkod tabanlı biletleme arayüzü, arka plan silme API\'si ve AJAX ile ana site iletişimi.',
-          'Bir belediye kuruluşu web sitesi için kimlik doğrulama API\'si dahil PHP arka uç form doğrulaması.',
-          'Eski bir sitenin Angular, HTML, CSS ve JavaScript ile iyileştirilmesi ve MySQL sorgularının yazılması.'
+          'Turistik bir tesis için C# ile barkod tabanlı bir biletleme arayüzü geliştirdim; arka plan silme API\'si ve AJAX ile ana siteyle iletişimini kurdum.',
+          'Bir belediye kuruluşunun web sitesi için, kimlik doğrulama API\'si dahil, PHP ile arka uç form doğrulaması yazdım.',
+          'Eski bir siteyi Angular, HTML, CSS ve JavaScript ile iyileştirdim; MySQL sorguları yazdım.'
         ]
       },
       {
         role: 'Stajyer',
         company: 'Kodar Bilişim',
         date: 'Eyl 2017 – Haz 2018 (haftada 3 gün)',
+        // TODO(user): Bağlam cümlesi için: (a) bu iş neden/kim için yapıldı, (b) sonuçta ne değişti, (c) en zor kısım neydi?
         context:
           'Haftada 3 gün katıldığım stajda önce manuel ürün testleri yaptım, ardından kod incelemesi (code review) eşliğinde web geliştirme görevleri aldım.',
         bullets: [
-          '<strong>2</strong> ürünün (POS sistemi ve müşteri sadakat platformu) manuel testi.',
-          'Bootstrap formları, AJAX istekleri ve CodeIgniter kodlarının geliştirilip onaylanana kadar kod incelemesiyle düzeltilmesi.',
-          'Staj bitirme projesi olarak kullanıcı girişi, kategoriler ve şehir bazlı yazılar içeren blog uygulamasının geliştirilmesi.'
+          '<strong>2</strong> ürünü (POS sistemi ve müşteri sadakat platformu) manuel olarak test ettim.',
+          'Bootstrap formları, AJAX istekleri ve CodeIgniter kodları yazdım; onaylanana kadar kod incelemesiyle düzelttim.',
+          'Staj bitirme projesi olarak kullanıcı girişi, kategoriler ve şehir bazlı yazılar içeren bir blog uygulaması geliştirdim.'
         ]
       }
     ],
@@ -384,7 +383,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         desc: 'Kora Analitik\'te devraldığım 3 iş akışı, düzelttiğim mevcut Power Apps uygulaması ve Kodar Bilişim\'de Angular ile iyileştirdiğim eski site sayesinde var olan yapılara hızlıca uyum sağlıyorum.'
       },
       {
-        title: 'Maliyet bilinci',
+        title: 'Sade ve sunucuya bağımlı olmayan mimari',
         desc: 'Expense Tracker\'da internet kesilse bile çalışması için cihaz içi SQLite\'ı merkeze aldım ve sunucuyu yalnızca senkronizasyona bıraktım; LexiLearn\'ü ise sunucu gerektirmeden tarayıcıda kalıcı çalışacak şekilde kurguladım.'
       },
       {
@@ -562,10 +561,11 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Junior RPA Developer',
         company: 'Kora Analitik',
         date: 'Sep 2023 – Oct 2024',
+        // TODO(user): Context: (a) why/for whom was this built, (b) what changed as a result, (c) what was the hardest part?
         context:
           'Worked remotely via VPN on client computers to build Power Automate and Power Apps automations, troubleshoot existing workflows, and contribute to team web/API projects.',
         bullets: [
-          '<strong>12</strong> scheduled Power Automate workflows for <strong>6</strong> businesses, plus maintenance of <strong>3</strong> workflows handed over from a departing colleague.',
+          'Built <strong>12</strong> scheduled Power Automate workflows for <strong>6</strong> businesses and took over maintenance of <strong>3</strong> more from a departing colleague.',
           'Fixed bugs in an existing Power Apps app through direct client communication and contributed to the vanilla JS/HTML/CSS front end of a .NET-based site.',
           'Co-developed a Python/FastAPI (SQLite) project in a team of <strong>4</strong> and trained/assigned weekly tasks to <strong>23</strong> interns in May 2024.'
         ]
@@ -575,32 +575,30 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         company: 'Kora Analitik',
         date: 'May 2023 (1 month)',
         context:
-          'Completed a one-month internship focused on building Power Automate RPA assignments using realistic sample data.',
-        bullets: [
-          'Delivered every weekly Power Automate RPA assignment on schedule.'
-        ]
+          'Completed every weekly Power Automate RPA assignment using realistic sample data.',
+        bullets: []
       },
       {
         role: 'Junior Full Stack Developer',
         company: 'Kodar Bilişim',
         date: 'Jul 2018 – Jan 2020',
-        context:
-          'Built front-end and back-end features for a tourist site, a municipal organisation website, and legacy web applications using C#, PHP, Angular, and MySQL.',
+        // TODO(user): Context: (a) why/for whom was this built, (b) what changed as a result, (c) what was the hardest part?
         bullets: [
-          'C# barcode-based ticketing interface for a tourist site with a background-removal API and AJAX communication to the main site.',
-          'PHP backend form validation, including an identity-verification API, for a municipal organisation website.',
-          'Legacy site improvements with Angular, HTML, CSS, and JavaScript, alongside SQL queries in MySQL.'
+          'Developed a C# barcode-based ticketing interface for a tourist site, using a background-removal API and AJAX to communicate with the main website.',
+          'Built PHP backend form validation, including an identity-verification API, for a municipal organisation website.',
+          'Improved a legacy site with Angular, HTML, CSS and JavaScript and wrote SQL queries in MySQL.'
         ]
       },
       {
         role: 'Intern',
         company: 'Kodar Bilişim',
         date: 'Sep 2017 – Jun 2018 (3 days/week)',
+        // TODO(user): Context: (a) why/for whom was this built, (b) what changed as a result, (c) what was the hardest part?
         context:
           'Joined 3 days a week, starting with manual product testing before moving into web development tasks reviewed through code review.',
         bullets: [
-          'Manual testing of <strong>2</strong> products (a POS system and a customer-loyalty platform).',
-          'Bootstrap forms, AJAX requests, and CodeIgniter code revised through code review until approved.',
+          'Tested <strong>2</strong> products manually (a POS system and a customer-loyalty platform).',
+          'Built Bootstrap forms, AJAX requests, and CodeIgniter code, revising it through code review until approved.',
           'Built a blog application (user login, categories, city-based posts) as the internship capstone project.'
         ]
       }
@@ -654,7 +652,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         desc: 'Taking over 3 workflows and fixing an existing Power Apps app at Kora Analitik, plus improving a legacy Angular site at Kodar Bilişim, taught me to adapt quickly to established architectures.'
       },
       {
-        title: 'Cost awareness',
+        title: 'Simple, low-dependency architecture',
         desc: 'In Expense Tracker, I centered the app on on-device SQLite so it keeps working offline and left the server for sync only; LexiLearn runs without a backend using browser persistence.'
       },
       {
