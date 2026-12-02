@@ -27,6 +27,7 @@ export interface ExperienceItem {
   role: string;
   company: string;
   date: string;
+  context?: string;
   bullets: string[];
 }
 
@@ -211,8 +212,8 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         title: 'Offline-First Expense Tracker',
         role: 'Mobil & Backend Geliştirici',
         status: 'Yalnızca kaynak kodu',
-        image: '/projects/expense-tracker.svg',
-        imageAlt: 'Offline-First Expense Tracker uygulama ekranı yer tutucusu',
+        image: '/projects/expense-tracker-1.webp',
+        imageAlt: 'Offline-First Expense Tracker telefon çerçevesinde iki ekran görünümü',
         problem:
           'İnternet bağlantısının kesildiği durumlarda kişisel harcama kaydı yapılamaması ve verilerin cihazda tutarlı kalamaması.',
         solution:
@@ -235,8 +236,8 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         title: 'Nöbetçi Eczane Bulma (İstanbul)',
         role: 'Fullstack Geliştirici',
         status: 'Yalnızca kaynak kodu',
-        image: '/projects/nobetci-eczane.svg',
-        imageAlt: 'Nöbetçi Eczane Bulma ilçe filtreleme arayüzü yer tutucusu',
+        image: '/projects/nobetci-eczane.webp',
+        imageAlt: 'Nöbetçi Eczane Bulma ilçe filtreli masaüstü liste görünümü',
         problem:
           'İstanbul ilçelerindeki aktif nöbetçi eczane bilgisine karmaşadan uzak, sade bir arayüzle erişme ihtiyacı.',
         solution:
@@ -260,8 +261,8 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         title: 'LexiLearn (Kelime Öğrenme)',
         role: 'Frontend Geliştirici',
         status: 'Canlı',
-        image: '/projects/lexilearn.svg',
-        imageAlt: 'LexiLearn kelime kartları ve istatistik grafiği yer tutucusu',
+        image: '/projects/lexilearn.webp',
+        imageAlt: 'LexiLearn kelime kartları ve istatistik grafiği ekranı',
         problem:
           'B1/B2 seviyesindeki İngilizce öğrenenler için ilerlemeyi ölçen ve tarayıcıda kalıcı veri tutan sade bir çalışma aracı eksikliği.',
         solution:
@@ -285,40 +286,46 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Junior RPA Developer',
         company: 'Kora Analitik',
         date: 'Eyl 2023 – Eki 2024',
+        context:
+          'Müşteri bilgisayarlarına VPN ile uzaktan bağlanarak Power Automate ve Power Apps üzerinde süreç otomasyonu, hata giderme ve ekip içi web/API geliştirme görevleri üstlendim.',
         bullets: [
-          'Altı işletme için <strong>12</strong> zamanlanmış Power Automate (Robotik Süreç Otomasyonu, RPA) iş akışı geliştirdim; müşteri bilgisayarlarına VPN ile uzaktan bağlanarak çalıştım.',
-          'Ayrılan bir iş arkadaşımdan <strong>3</strong> ek iş akışının bakımını ve hata giderme işini devraldım.',
-          'Mevcut bir Power Apps uygulamasındaki hataları, müşteriyle doğrudan iletişim kurarak düzelttim.',
-          '<strong>4</strong> kişilik bir ekiple Python/FastAPI projesini (SQLite) birlikte geliştirdim; kodu ortak yazdım ve proje toplantılarına katıldım.',
-          '.NET tabanlı bir sitenin vanilla JavaScript, HTML ve CSS ön yüzüne katkıda bulundum.',
-          '<strong>23</strong> stajyere haftalık Power Automate ve Power Apps görevlerini öğrettim ve atadım (Mayıs 2024).'
+          '<strong>6</strong> işletme için <strong>12</strong> zamanlanmış Power Automate iş akışı; ayrılan bir iş arkadaşımdan devraldığım <strong>3</strong> ek iş akışının bakımı.',
+          'Mevcut bir Power Apps uygulamasındaki hataların müşteriyle doğrudan iletişim kurularak giderilmesi ve .NET tabanlı bir sitenin vanilla JS/HTML/CSS ön yüzüne katkı.',
+          '<strong>4</strong> kişilik ekiple Python/FastAPI (SQLite) projesinin ortak geliştirilmesi ve Mayıs 2024\'te <strong>23</strong> stajyere haftalık görev atama ile eğitim verilmesi.'
         ]
       },
       {
         role: 'Stajyer',
         company: 'Kora Analitik',
         date: 'May 2023 (1 ay)',
+        context:
+          'Bir aylık staj süresince Power Automate üzerinde gerçekçi örnek verilerle haftalık RPA ödevlerini tamamladım.',
         bullets: [
-          'Gerçekçi örnek verilerle Power Automate\'te tüm haftalık RPA ödevlerini tamamladım.'
+          'Haftalık Power Automate RPA görevlerinin tamamının eksiksiz teslimi.'
         ]
       },
       {
         role: 'Junior Full Stack Developer',
         company: 'Kodar Bilişim',
         date: 'Tem 2018 – Oca 2020',
+        context:
+          'Turistik tesis, belediye kuruluşu ve mevcut web projeleri için C#, PHP, Angular ve MySQL kullanarak hem ön yüz hem arka uç geliştirme yaptım.',
         bullets: [
-          'Bir turistik tesis için C# ile barkod tabanlı biletleme arayüzü geliştirdim; arka plan silme API\'si ve AJAX ile ana web sitesiyle iletişimi sağladım.',
-          'Bir belediye kuruluşunun web sitesi için, kimlik doğrulama API\'si dahil, PHP ile arka uç form doğrulaması geliştirdim.',
-          'Eski bir siteyi Angular, HTML, CSS ve JavaScript ile iyileştirdim; MySQL\'de SQL sorguları yazdım.'
+          'Turistik bir tesis için C# barkod tabanlı biletleme arayüzü, arka plan silme API\'si ve AJAX ile ana site iletişimi.',
+          'Bir belediye kuruluşu web sitesi için kimlik doğrulama API\'si dahil PHP arka uç form doğrulaması.',
+          'Eski bir sitenin Angular, HTML, CSS ve JavaScript ile iyileştirilmesi ve MySQL sorgularının yazılması.'
         ]
       },
       {
         role: 'Stajyer',
         company: 'Kodar Bilişim',
         date: 'Eyl 2017 – Haz 2018 (haftada 3 gün)',
+        context:
+          'Haftada 3 gün katıldığım stajda önce manuel ürün testleri yaptım, ardından kod incelemesi (code review) eşliğinde web geliştirme görevleri aldım.',
         bullets: [
-          '<strong>2</strong> ürünü (bir POS sistemi ve bir müşteri sadakat platformu) manuel test ettim; ardından Bootstrap formları, AJAX istekleri ve CodeIgniter kodları geliştirdim ve kodu onaylanana kadar kod incelemesiyle düzelttim.',
-          'Staj bitirme projesi olarak blog uygulaması geliştirdim (kullanıcı girişi, kategoriler, şehir bazlı yazılar).'
+          '<strong>2</strong> ürünün (POS sistemi ve müşteri sadakat platformu) manuel testi.',
+          'Bootstrap formları, AJAX istekleri ve CodeIgniter kodlarının geliştirilip onaylanana kadar kod incelemesiyle düzeltilmesi.',
+          'Staj bitirme projesi olarak kullanıcı girişi, kategoriler ve şehir bazlı yazılar içeren blog uygulamasının geliştirilmesi.'
         ]
       }
     ],
@@ -372,7 +379,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
       },
       {
         title: 'Maliyet bilinci',
-        desc: 'Expense Tracker\'da sunucu maliyetini sıfırlamak için cihaz içi SQLite\'ı merkeze aldım; LexiLearn\'ü ise sıfır sunucu maliyetiyle tarayıcıda kalıcı çalışacak şekilde kurguladım.'
+        desc: 'Expense Tracker\'da internet kesilse bile çalışması için cihaz içi SQLite\'ı merkeze aldım ve sunucuyu yalnızca senkronizasyona bıraktım; LexiLearn\'ü ise sunucu gerektirmeden tarayıcıda kalıcı çalışacak şekilde kurguladım.'
       },
       {
         title: 'Ekip ve müşteriyle iletişim',
@@ -384,7 +391,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
       }
     ],
     about: [
-      'Yazılım yolculuğum lisede Bilişim Teknolojileri alanında başladı; ardından Bilgisayar Programcılığı önlisansını tamamladım. Kodar Bilişim ve Kora Analitik\'te staj ve junior geliştirici olarak 2,5 yılı aşkın tam zamanlı deneyim edindim.',
+      'Yazılım yolculuğum lisede Bilişim Teknolojileri alanında başladı; ardından Bilgisayar Programcılığı önlisansını tamamladım. Kodar Bilişim ve Kora Analitik\'te junior geliştirici olarak 2,5 yılı aşkın tam zamanlı deneyim edindim; ayrıca bu iki şirkette staj yaptım.',
       'Şu anda Fatih Sultan Mehmet Vakıf Üniversitesi\'nde İşletme (İngilizce) lisans programına devam ediyorum. Hedefim teknik altyapımı işletme ve ürün bakışıyla birleştirerek uzaktan bir yazılım geliştirme stajında değer üretmek.',
       'Kod dışındaki zamanlarımda satranç oynuyor, yapay zeka alanındaki güncel gelişmeleri takip edip bunları küçük uygulamalara dönüştürmeye çalışıyorum.'
     ],
@@ -471,8 +478,8 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         title: 'Offline-First Expense Tracker',
         role: 'Mobile & Backend Developer',
         status: 'Source code only',
-        image: '/projects/expense-tracker.svg',
-        imageAlt: 'Offline-First Expense Tracker mobile app screen placeholder',
+        image: '/projects/expense-tracker-1.webp',
+        imageAlt: 'Offline-First Expense Tracker two mobile screens in phone frame',
         problem:
           'Inability to log personal expenses reliably without internet access while keeping device data consistent.',
         solution:
@@ -495,8 +502,8 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         title: 'On-Duty Pharmacy Finder (Istanbul)',
         role: 'Fullstack Developer',
         status: 'Source code only',
-        image: '/projects/nobetci-eczane.svg',
-        imageAlt: 'On-Duty Pharmacy Finder district filter UI placeholder',
+        image: '/projects/nobetci-eczane.webp',
+        imageAlt: 'On-Duty Pharmacy Finder desktop list view with district filter',
         problem:
           'Need for a clutter-free interface to look up active on-duty pharmacies across Istanbul districts.',
         solution:
@@ -520,8 +527,8 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         title: 'LexiLearn (Vocabulary App)',
         role: 'Frontend Developer',
         status: 'Live',
-        image: '/projects/lexilearn.svg',
-        imageAlt: 'LexiLearn vocabulary cards and progress chart placeholder',
+        image: '/projects/lexilearn.webp',
+        imageAlt: 'LexiLearn vocabulary cards and progress chart screen',
         problem:
           'Lack of a distraction-free study tool for B1/B2 English learners that tracks progress and persists data locally.',
         solution:
@@ -545,40 +552,46 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
         role: 'Junior RPA Developer',
         company: 'Kora Analitik',
         date: 'Sep 2023 – Oct 2024',
+        context:
+          'Worked remotely via VPN on client computers to build Power Automate and Power Apps automations, troubleshoot existing workflows, and contribute to team web/API projects.',
         bullets: [
-          'Built <strong>12</strong> scheduled Power Automate (Robotic Process Automation) workflows for <strong>6</strong> businesses, working remotely via VPN on client computers.',
-          'Took over maintenance and troubleshooting of <strong>3</strong> additional workflows from a departing colleague.',
-          'Fixed errors in an existing Power Apps application, communicating directly with the client.',
-          'Co-developed a Python/FastAPI project (SQLite) in a team of <strong>4</strong>, writing code collaboratively and taking part in project meetings.',
-          'Contributed to the vanilla JavaScript, HTML and CSS front end of a .NET-based site.',
-          'Trained and assigned weekly Power Automate and Power Apps tasks to <strong>23</strong> interns (May 2024).'
+          '<strong>12</strong> scheduled Power Automate workflows for <strong>6</strong> businesses, plus maintenance of <strong>3</strong> workflows handed over from a departing colleague.',
+          'Fixed bugs in an existing Power Apps app through direct client communication and contributed to the vanilla JS/HTML/CSS front end of a .NET-based site.',
+          'Co-developed a Python/FastAPI (SQLite) project in a team of <strong>4</strong> and trained/assigned weekly tasks to <strong>23</strong> interns in May 2024.'
         ]
       },
       {
         role: 'Intern',
         company: 'Kora Analitik',
         date: 'May 2023 (1 month)',
+        context:
+          'Completed a one-month internship focused on building Power Automate RPA assignments using realistic sample data.',
         bullets: [
-          'Completed every weekly RPA assignment in Power Automate using realistic sample data.'
+          'Delivered every weekly Power Automate RPA assignment on schedule.'
         ]
       },
       {
         role: 'Junior Full Stack Developer',
         company: 'Kodar Bilişim',
         date: 'Jul 2018 – Jan 2020',
+        context:
+          'Built front-end and back-end features for a tourist site, a municipal organisation website, and legacy web applications using C#, PHP, Angular, and MySQL.',
         bullets: [
-          'Developed a C# barcode-based ticketing interface for a tourist site, using a background-removal API and AJAX to communicate with the main website.',
-          'Built PHP backend form validation, including an identity-verification API, for a municipal organisation website.',
-          'Improved a legacy site with Angular, HTML, CSS and JavaScript; wrote SQL queries in MySQL.'
+          'C# barcode-based ticketing interface for a tourist site with a background-removal API and AJAX communication to the main site.',
+          'PHP backend form validation, including an identity-verification API, for a municipal organisation website.',
+          'Legacy site improvements with Angular, HTML, CSS, and JavaScript, alongside SQL queries in MySQL.'
         ]
       },
       {
         role: 'Intern',
         company: 'Kodar Bilişim',
         date: 'Sep 2017 – Jun 2018 (3 days/week)',
+        context:
+          'Joined 3 days a week, starting with manual product testing before moving into web development tasks reviewed through code review.',
         bullets: [
-          'Tested <strong>2</strong> products manually (a POS system and a customer-loyalty platform), then built Bootstrap forms, AJAX requests and CodeIgniter code, revising it through code review until approved.',
-          'Developed a blog application (user login, categories, city-based posts) as the internship capstone project.'
+          'Manual testing of <strong>2</strong> products (a POS system and a customer-loyalty platform).',
+          'Bootstrap forms, AJAX requests, and CodeIgniter code revised through code review until approved.',
+          'Built a blog application (user login, categories, city-based posts) as the internship capstone project.'
         ]
       }
     ],
@@ -632,7 +645,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
       },
       {
         title: 'Cost awareness',
-        desc: 'In Expense Tracker, I centered the app on on-device SQLite to keep server costs at zero; LexiLearn runs with zero backend cost using browser persistence.'
+        desc: 'In Expense Tracker, I centered the app on on-device SQLite so it keeps working offline and left the server for sync only; LexiLearn runs without a backend using browser persistence.'
       },
       {
         title: 'Team & client communication',
@@ -644,7 +657,7 @@ export const PROFILE: Record<Locale, ProfileLocale> = {
       }
     ],
     about: [
-      'My software journey started in vocational high school in Information Technologies, followed by an associate degree in Computer Programming. Across Kodar Bilişim and Kora Analitik, I gained 2.5+ years of full-time experience alongside two internships.',
+      'My software journey started in high school in Information Technologies; I then completed an associate degree in Computer Programming. I gained 2.5+ years of full-time experience as a junior developer at Kodar Bilişim and Kora Analitik, and also interned at both companies.',
       'I am currently pursuing a BA in Business Administration (English) at Fatih Sultan Mehmet Vakıf University, aiming to combine my technical background with business and product thinking in a remote software internship.',
       'Outside of coding, I play chess and follow developments in AI, trying to turn new ideas into small practical applications.'
     ],
