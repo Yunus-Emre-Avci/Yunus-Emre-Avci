@@ -7,7 +7,7 @@ Bu projede **Astro (statik çıktı) + TypeScript + düz CSS** tercih edildi:
 - Tüm içerik build sırasında statik HTML'e dönüştürülür; JS çalıştırmayan botlar ve ATS/İK araçları sayfayı eksiksiz okur.
 - `/`(TR) ve `/en/`(EN) ayrı statik URL'ler olarak üretilir (`hreflang` ve `sitemap` destekli).
 - Fontlar (`@fontsource-variable/*`) self-host edilir; harici ağ isteği yoktur.
-- İstemciye yalnızca tema geçişi ve mobil menü kapanışı için küçük bir inline script gider.
+- İstemciye yalnızca tema ön-betiği (`public/theme-init.js`) ve tema/menü etkileşimi (`public/main.js`) için iki küçük harici JS dosyası gider; `script-src 'self'` CSP kuralıyla uyumludur.
 
 ## Klasör Yapısı
 ```text
@@ -22,7 +22,7 @@ src/
 public/
   cv/                  # Yunus-Emre-Avci-CV-TR.pdf, Yunus-Emre-Avci-CV-EN.pdf
   og/                  # og-tr.png, og-en.png (1200x630)
-  projects/            # Proje ekran görüntüleri
+  projects/            # Proje ekran görüntüleri (expense-tracker-1.webp, nobetci-eczane.webp, lexilearn.webp — maks. 1600px, <200 KB; yoksa otomatik .svg yer tutucuya düşer)
 ```
 
 ## İçerik Nasıl Güncellenir?
